@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Debounce Search Example</title>
+  </head>
+  <body>
+    <h2>🔎 Search something:</h2>
+    <input type="text" id="search-input" placeholder="Type to search..." />
+
+    <div id="results"></div>
+
+    <script>
+      function debounce(func, delay) {
+        let timer;
+        clearTimeout(timer);
+        return function (...args) {
+          timer = setTimeout =
+            (() => {
+              func();
+            },
+            delay);
+        };
+      }
+      const searchQuery = (query) => {
+        document.getElementById("results").innerText = `searching for ${query}`;
+        console.log(`Api called ${query}`);
+      };
+      const searchInput = document.getElementById("search-input");
+      const debounceSearch = debounce(function () {
+        const query = searchInput.value;
+        if (query.trim() != "") {
+          searchQuery(query);
+        } else {
+          document.getElementById("results").innerText = "";
+        }
+      }, 500);
+      searchInput.addEventListener("input", debounceSearch);
+    </script>
+  </body>
+</html>
